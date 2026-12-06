@@ -35,6 +35,7 @@ with vimPlugins; {
     todo-comments-nvim
     zen-mode-nvim
     image-nvim
+    oil-nvim
   ];
 
   editing = [

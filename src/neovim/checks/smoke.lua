@@ -41,6 +41,7 @@ for _, mod in ipairs({
 	"persistence",
 	"schemastore",
 	"github-actions",
+	"oil",
 }) do
 	check(pcall(require, mod), "require " .. mod)
 end
@@ -152,8 +153,12 @@ do
 	check(dap.listeners.on_config["neovix.codelldb"] ~= nil, "dap codelldb cargo listener")
 	-- delve spawns `dlv dap`, but connects for mode = "remote" attaches (also via the `go` alias).
 	local spawned, remote
-	dap.adapters.go(function(a) spawned = a end, { request = "launch" })
-	dap.adapters.go(function(a) remote = a end, { request = "attach", mode = "remote", port = "38697" })
+	dap.adapters.go(function(a)
+		spawned = a
+	end, { request = "launch" })
+	dap.adapters.go(function(a)
+		remote = a
+	end, { request = "attach", mode = "remote", port = "38697" })
 	check(spawned and spawned.executable and spawned.executable.command == "dlv", "delve adapter spawns dlv")
 	check(
 		remote and remote.host == "127.0.0.1" and remote.port == 38697 and not remote.executable,

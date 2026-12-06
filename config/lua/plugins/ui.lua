@@ -60,7 +60,6 @@ require("snacks").setup({
       keys = {
         { icon = icons.dashboard.find, key = "f", desc = "Find File", action = ":lua Snacks.picker.files()" },
         { icon = icons.dashboard.new, key = "n", desc = "New File", action = ":ene | startinsert" },
-        { icon = icons.dashboard.grep, key = "g", desc = "Find Text", action = ":lua Snacks.picker.grep()" },
         { icon = icons.dashboard.recent, key = "r", desc = "Recent Files", action = ":lua Snacks.picker.recent()" },
         { icon = icons.dashboard.config, key = "c", desc = "Config", action = ":lua Snacks.picker.files({ cwd = vim.g.neovix.config })" },
         { icon = icons.dashboard.session, key = "s", desc = "Restore Session", action = ":lua require('persistence').load()" },
@@ -183,7 +182,7 @@ end, { silent = true, expr = true, desc = "Scroll Backward" })
 
 -- ── which-key ───────────────────────────────────────────────────────────────
 require("which-key").setup({
-  preset = "helix",
+  preset = "modern",
   spec = {
     {
       mode = { "n", "v" },

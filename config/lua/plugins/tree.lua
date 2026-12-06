@@ -1,6 +1,13 @@
 local map = vim.keymap.set
 local icons = require("config.icons")
 
+require("oil").set_columns({ "icon", "permissions", "size", "mtime" })
+map("n", "ge", function()
+  -- local buf_path = vim.api.nvim_buf_get_name(0)
+  -- local buf_dir = vim.fs.dirname(buf_path)
+  require("oil").toggle_float(".")
+end)
+
 require("neo-tree").setup({
   close_if_last_window = true,
   sources = { "filesystem", "buffers", "git_status" },

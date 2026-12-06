@@ -1,13 +1,16 @@
--- OneDark (navarasu) in its "deep" variant: darker navy background than the
--- default. setup() must run before the colorscheme so the style takes effect.
-require("onedark").setup({ style = "deep" })
-
 -- Kanagawa: plugin/Snacks highlights from the author's PR (config/kanagawa_highlights.lua),
 -- applied through `overrides` because the plugin lives in the read-only Nix store. The
 -- dashboard header is then repainted yellow (the PR makes it red). Like onedark, setup()
 -- must precede the colorscheme.
 require("kanagawa").setup({
   overrides = function(colors)
+    colors.theme = {
+      all = {
+        ui = {
+          bg_gutter = "none",
+        },
+      },
+    }
     local hl = require("config.kanagawa_highlights").setup(colors)
     hl.SnacksDashboardHeader = { fg = colors.theme.syn.identifier, bold = true }
     return hl

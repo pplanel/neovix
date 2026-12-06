@@ -212,4 +212,4 @@ require("img-clip").setup({
     },
   },
 })
-map("n", "<leader>P", "<cmd>PasteImage<cr>", { desc = "Paste Image from Clipboard" })
+map("n", "<leader>iP", "<cmd>PasteImage<cr>", { desc = "Paste Image from Clipboard" })

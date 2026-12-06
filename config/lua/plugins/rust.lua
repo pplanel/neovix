@@ -31,6 +31,11 @@ vim.g.rustaceanvim = {
           -- Avoid analyzing tests, benchmarks, and examples for internal indexing
           allTargets = false,
         },
+        -- rust-analyzer sets cfg(test) for local crates, so every `#[cfg(not(test))]`
+        -- item reads as inactive: in custom-prompt that is the C `main`, and through
+        -- `all(feature, not(test))` the alloc_audit module with it.
+        -- Trade-off: `#[cfg(test)] mod tests` blocks go grey instead.
+        cfg = { setTest = false },
         -- Scope checks to current crate and skip extra targets when checks do run
         check = {
           command = "check",
