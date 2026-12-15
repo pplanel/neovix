@@ -120,9 +120,20 @@ end
 -- Swift: must use the toolchain's lldb-dap (the Nix lldb has no Swift
 -- support). On macOS xcodebuild.nvim registers the iOS/macOS app config,
 -- which it always launches as configurations.swift[1], so SwiftPM goes after.
-local swift_lldb = vim.fn.has("mac") == 1 and { command = "xcrun", args = { "lldb-dap" } }
-  or { command = vim.fs.joinpath(vim.fs.dirname(vim.fn.exepath("swift")), "lldb-dap") }
-dap.adapters["lldb-swift"] = vim.tbl_extend("force", { type = "executable", name = "lldb-swift" }, swift_lldb)
+-- Only registered when a toolchain exists: without swift on PATH (Linux
+-- without one), exepath is "" and the adapter would point at "./lldb-dap".
+local function swift_lldb()
+  if vim.fn.has("mac") == 1 then return { command = "xcrun", args = { "lldb-dap" } } end
+  local swift = vim.fn.exepath("swift")
+  if swift == "" then return nil end
+  local lldb_dap = vim.fs.joinpath(vim.fs.dirname(swift), "lldb-dap")
+  if vim.fn.executable(lldb_dap) ~= 1 then return nil end
+  return { command = lldb_dap }
+end
+local swift_adapter = swift_lldb()
+if swift_adapter then
+  dap.adapters["lldb-swift"] = vim.tbl_extend("force", { type = "executable", name = "lldb-swift" }, swift_adapter)
+end
 
 dap.configurations.swift = {}
 if package.loaded["xcodebuild"] then
