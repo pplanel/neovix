@@ -160,6 +160,17 @@ in
       mermaid-cli
     ];
 
+    # Git UI (snacks.lazygit).
+    git = [lazygit];
+
+    # Linux desktop glue: clipboard for img-clip (X11 and Wayland) and xdg-open
+    # for vim.ui.open. macOS has pbcopy/open natively.
+    desktop = lib.optionals stdenv.hostPlatform.isLinux [
+      xclip
+      wl-clipboard
+      xdg-utils
+    ];
+
     wrappers = lib.attrValues wrappers;
 
     groundcontrol = lib.optionals features.groundcontrol [linearCli groundcontrolLinear];

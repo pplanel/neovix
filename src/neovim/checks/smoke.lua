@@ -70,6 +70,7 @@ for _, bin in ipairs({
 	"go",
 	"swiftformat",
 	"swiftlint",
+	"lazygit",
 }) do
 	check(vim.fn.executable(bin) == 1, "executable " .. bin)
 end
@@ -218,6 +219,11 @@ check(vim.fn.exists(":GithubActionsHistory") == 2, "github-actions commands")
 if vim.fn.has("mac") == 1 then
 	check(pcall(require, "xcodebuild"), "require xcodebuild")
 	for _, bin in ipairs({ "xcode-build-server", "xcbeautify", "stdbuf" }) do
+		check(vim.fn.executable(bin) == 1, "executable " .. bin)
+	end
+else
+	-- Linux: desktop glue from toolchains.nix (desktop category).
+	for _, bin in ipairs({ "xclip", "wl-paste", "xdg-open" }) do
 		check(vim.fn.executable(bin) == 1, "executable " .. bin)
 	end
 end
