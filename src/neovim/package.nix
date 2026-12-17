@@ -12,9 +12,9 @@
 }: let
   features' =
     {
-      codecompanion = true; # CodeCompanion chat (Claude Code over ACP, Gemini inline)
+      codecompanion = false; # CodeCompanion chat (Claude Code over ACP, Gemini inline)
       claudecode = false; # claudecode.nvim: Claude Code CLI in a split, IDE integration
-      groundcontrol = false; # GroundControl dashboard; its plugin must come through extraPlugins
+      groundcontrol = true; # GroundControl dashboard; its plugin must come through extraPlugins
     }
     // features;
 
