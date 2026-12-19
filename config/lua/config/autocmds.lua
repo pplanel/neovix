@@ -111,3 +111,35 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
   end,
 })
+
+--  create a clean, distraction-free reading view whenever a man page opens:
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "man",
+  callback = function()
+    -- Hide line numbers and sign/fold columns
+    vim.opt_local.number = false
+    vim.opt_local.relativenumber = false
+    vim.opt_local.signcolumn = "no"
+    vim.opt_local.foldcolumn = "0"
+
+    -- Hide cursor line highlight and wrap text cleanly
+    vim.opt_local.cursorline = false
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+
+    -- Hide the statusline and tabline when launched standalone via MANPAGER
+    if vim.tbl_contains(vim.v.argv, "+Man!") then
+      vim.opt.laststatus = 0
+      vim.opt.showtabline = 0
+      vim.opt.cmdheight = 0
+    end
+
+    -- Map gd to jump to the man page under the cursor
+    vim.keymap.set(
+      "n",
+      "gd",
+      "<C-]>",
+      { buffer = true, remap = true, silent = true, desc = "Open man page under cursor" }
+    )
+  end,
+})
